@@ -1,12 +1,21 @@
 import {useState} from 'react';
 import TransactionForm from './components/TransactionForm';
 import TransactionList from './components/TransactionList';
+import Balance from './components/Balance';
+
+
 function App(){
   const [transactions,setTransactions]=useState([]);
 
   const addTransactions=(newTransaction)=>{
     setTransactions(prev=>
-      [...prev, newTransaction]
+      [...prev,{id:Date.now(), ...newTransaction}]
+    )
+  }
+
+  const deleteTransaction=(id)=>{
+    setTransactions(prev=>
+      prev.filter((transaction)=>transaction.id!==id)
     )
   }
 
@@ -19,7 +28,8 @@ return(
 
   <div className="transform">
     <TransactionForm addTransactions={addTransactions} />
-    <TransactionList transactions={transactions} setTransactions={setTransactions} />
+    <TransactionList transactions={transactions} deleteTransaction={deleteTransaction} />
+    <Balance transactions={transactions} />
   </div>
   </div>
 
