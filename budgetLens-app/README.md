@@ -1,16 +1,17 @@
-# React + Vite
+feat: complete BudgetLens budget tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+- Built transaction form with controlled inputs
+- Added transaction list and extracted TransactionItem component
+- Implemented add/delete transaction functionality
+- Generated unique transaction IDs using Date.now()
+- Added balance calculation using reduce()
+- Implemented dark/light mode toggle
+- Added CSS styling for light and dark themes
+- Persisted transactions with localStorage using useEffect and lazy useState
+- Reset form after successful submission
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Fixed:
+- Form state update overwriting other fields
+- Incorrect array update using object spread
+- Form reset state type mismatch
+- useEffect declared before useState causing ReferenceError
