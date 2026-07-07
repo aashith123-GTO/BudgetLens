@@ -1,11 +1,23 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import TransactionForm from './components/TransactionForm';
 import TransactionList from './components/TransactionList';
 import Balance from './components/Balance';
+import './App.css';
 
 
 function App(){
-  const [transactions,setTransactions]=useState([]);
+const [transactions, setTransactions] = useState(() => {
+  const saved = localStorage.getItem('transactions')
+  return saved ? JSON.parse(saved) : []
+})
+
+  useEffect(() => {
+  localStorage.setItem('transactions', JSON.stringify(transactions))
+}, [transactions])
+
+
+  const [isDarkMode, setIsDarkMode]=useState(false);
+
 
   const addTransactions=(newTransaction)=>{
     setTransactions(prev=>
@@ -21,7 +33,14 @@ function App(){
 
 
 return(
-  <div className="Transaction">
+  
+    <div className={isDarkMode ? 'dark-mode' : 'light-mode'}>
+      <button className="toggle" onClick={()=>setIsDarkMode(!isDarkMode)}>
+        {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+      </button>
+   
+    
+
     <h1>BudgetLens</h1>
     <p>Transaction:{transactions.length}</p>
 
@@ -32,6 +51,7 @@ return(
     <Balance transactions={transactions} />
   </div>
   </div>
+ 
 
 )
 }

@@ -29,28 +29,28 @@ function TransactionForm({addTransactions}){
       return (
         <>
 <form className="form" onSubmit={handleSubmit}>
-        <input 
-            type="text" 
-            name="description"
-            value={formData.description} 
-            onChange={handleChange} 
+   <input 
+    type="text" 
+    name="description"
+    value={formData.description} 
+    onChange={handleChange}
+    placeholder="Description (e.g. Lunch)"
 />
 
-        <input 
-            type="text" 
-            name="category"
-            value={formData.category} 
-            onChange={handleChange} 
-
-
-
+<input 
+    type="text" 
+    name="category"
+    value={formData.category} 
+    onChange={handleChange}
+    placeholder="Category (e.g. Food)"
 />
 
-        <input 
-            type="number"
-            name="amount"
-            value={formData.amount}
-            onChange={handleChange}
+<input 
+    type="number"
+    name="amount"
+    value={formData.amount}
+    onChange={handleChange}
+    placeholder="Amount (e.g. 500)"
 />
 
         <select name="type" value={formData.type} onChange={handleChange}>
